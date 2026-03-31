@@ -1,0 +1,147 @@
+/* ----------------------- */
+/*  GLOBAL PAGE STYLING    */
+/* ----------------------- */
+
+/* body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #e8f3ff, #cfe6ff);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+
+    background: url("../images/hostipal.jpg") no-repeat center center/cover;
+    
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    backdrop-filter: blur(2px);
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ----------------------- */
+/*      FORM CONTAINER     */
+/* ----------------------- */
+
+.auth-container {
+    width: 380px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 6px 18px rgba(0, 102, 204, 0.2);
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Title */
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #0066cc;
+    font-size: 26px;
+}
+
+/* ----------------------- */
+/*   FORM FIELD STYLING    */
+/* ----------------------- */
+
+.auth-container table {
+    width: 100%;
+}
+
+.auth-container table tr td {
+    padding: 8px 0;
+}
+
+.auth-container input[type="text"],
+.auth-container input[type="password"],
+.auth-container input[type="email"],
+.auth-container select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #c8dcf7;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+/* Field focus effect */
+.auth-container input:focus,
+.auth-container select:focus {
+    border-color: #0066cc;
+    box-shadow: 0 0 8px rgba(0, 102, 204, 0.4);
+}
+
+/* ----------------------- */
+/*       BUTTON STYLE      */
+/* ----------------------- */
+
+.auth-btn {
+    width: 100%;
+    padding: 12px;
+    background: #0066cc;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s ease;
+}
+
+/* Button hover animation */
+.auth-btn:hover {
+    background: #0052a3;
+    transform: translateY(-2px);
+}
+
+/* ----------------------- */
+/*      REGISTER LINK      */
+/* ----------------------- */
+
+.auth-container p {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.auth-container a {
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-container a:hover {
+    text-decoration: underline;
+}
+
+/* ----------------------- */
+/*    RESPONSIVE DESIGN    */
+/* ----------------------- */
+
+@media (max-width: 450px) {
+    .auth-container {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .auth-container h2 {
+        font-size: 22px;
+    }
+}
+
+
+

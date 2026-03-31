@@ -1,0 +1,43 @@
+{% extends 'hospital/admin_base.html' %}
+
+{% block content %}
+<h2>Patient Dashboard</h2>
+<a href="{% url 'hospital:create_appointment' %}" class="btn btn-primary mb-3">Book Appointment</a>
+<a href="{% url 'hospital:appointments_list' %}" class="btn btn-primary mb-3">View Appointments</a>
+
+
+<div class="container mt-4">
+    <h4 class="mb-4">Available Doctors</h4>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Full Name</th>
+                <th>Department</th>
+                <th>Specialization</th>
+                <th>Phone</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for doctor in doctors %}
+            <tr>
+                <td>{{ doctor.full_name }}</td>
+                <td>{{ doctor.department }}</td>
+                <td>{{ doctor.specialization }}</td>
+                <td>{{ doctor.phone }}</td>
+                <td>{{ doctor.address }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">No doctors found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+
+

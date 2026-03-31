@@ -1,0 +1,45 @@
+{% extends 'hospital/admin_base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4">Manage Doctors</h2>
+
+    <a href="{% url 'hospital:doctor_create' %}" class="btn btn-primary mb-3">Add Doctor</a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Full Name</th>
+                <th>Department</th>
+                <th>Specialization</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for doctor in doctors %}
+            <tr>
+                <td>{{ doctor.full_name }}</td>
+                <td>{{ doctor.department }}</td>
+                <td>{{ doctor.specialization }}</td>
+                <td>{{ doctor.phone }}</td>
+                <td>{{ doctor.address }}</td>
+                <td>
+                    <a href="{% url 'hospital:doctor_edit' doctor.id %}" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="{% url 'hospital:doctor_delete' doctor.id %}" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">No doctors found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+{% endblock %}

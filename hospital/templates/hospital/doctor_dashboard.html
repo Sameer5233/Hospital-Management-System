@@ -1,0 +1,54 @@
+
+
+{% extends 'hospital/admin_base.html' %}
+
+{% block content %}
+<h2>Doctor Dashboard</h2>
+<div class="container mt-4">
+    <h2 class="mb-4">Appointments</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for appt in appointments %}
+            <tr>
+                <td>{{ appt.patient.full_name }}</td>
+                <td>{{ appt.date }}</td>
+                <td>{{ appt.time }}</td>
+
+                <!-- DROPDOWN INSIDE A FORM -->
+                <td>
+                    <form action="{% url 'hospital:update_appointment_status' appt.id %}" method="POST">
+                        {% csrf_token %}
+                        <select name="status"   class="form-select" required>
+                            <option value="" disabled selected>Select Status</option>
+                            <option value="Pending" {% if appt.status == "Pending" %}selected{% endif %}>Pending</option>
+                            <option value="Approved" {% if appt.status == "Approved" %}selected{% endif %}>Approved</option>
+                            <option value="Completed" {% if appt.status == "Completed" %}selected{% endif %}>Completed</option>
+                            <option value="Cancelled" {% if appt.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+                        </select>
+                </td>
+
+                <td>
+                        <button class="btn btn-success btn-sm" type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">No appointments found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

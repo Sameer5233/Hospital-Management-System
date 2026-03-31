@@ -1,0 +1,73 @@
+{% extends 'hospital/admin_base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+    {# Page Title #}
+    {% if request.user.role == 'admin' %}
+        <h2 class="mb-4">Manage Appointments</h2>
+    {% else %}
+        <h2 class="mb-4">Appointments</h2>
+    {% endif %}
+
+    {# Admin: Add Appointment button #}
+    {% if request.user.role == 'admin' %}
+        <a href="{% url 'hospital:appointment_create' %}" class="btn btn-primary mb-3">Add Appointment</a>
+    {% endif %}
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Department</th>
+                <th>Specialization</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+
+                {# Actions column only for admin #}
+                {% if request.user.role == 'admin' %}
+                    <th>Actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for appt in appointments %}
+            <tr>
+                <td>{{ appt.patient.full_name }}</td>
+                <td>{{ appt.doctor.full_name }}</td>
+                <td>{{ appt.doctor.department }}</td>
+                <td>{{ appt.doctor.specialization }}</td>
+                <td>{{ appt.date }}</td>
+                <td>{{ appt.time }}</td>
+                <td>{{ appt.status }}</td>
+
+                {# Admin-only actions #}
+                {% if request.user.role == 'admin' %}
+                <td>
+                    <a href="{% url 'hospital:appointment_edit' appt.id %}" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="{% url 'hospital:appointment_delete' appt.id %}" class="btn btn-sm btn-danger"
+                        onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+                {% endif %}
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="{% if request.user.role == 'admin' %}8{% else %}7{% endif %}"
+                    class="text-center">
+                    No appointments found
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {# Patient-only Back Button #}
+    {% if request.user.role == 'patient' %}
+        <a href="{% url 'hospital:patient_dashboard' %}" class="btn btn-secondary mt-3">Back</a>
+    {% endif %}
+
+</div>
+{% endblock %}

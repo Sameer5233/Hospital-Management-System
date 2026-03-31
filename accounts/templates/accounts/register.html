@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-box">
+        <h2 class="auth-title">Register</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            <table class="auth-table">
+                {{ form.as_table }}
+            </table>
+
+            <button type="submit" class="auth-btn">Register</button>
+        </form>
+
+        <p class="auth-switch">
+            Already have an account? <a href="{% url 'accounts:login' %}">Login</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'hospital/admin_base.html' %}
+
+{% block content %}
+<h2>Book Appointment</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Book</button>
+    <a href="{% url 'hospital:patient_dashboard' %}" class="btn btn-secondary">Cancel</a>
+   
+</form>
+{% endblock %}
